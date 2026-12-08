@@ -1,0 +1,45 @@
+{
+  "type": "mod",
+  "id": "nox.media",
+  "provides": [
+    "fr.hactazia.media"
+  ],
+  "name": "Media",
+  "version": "1.0.x",
+  "description": "Provides media management and playback capabilities for Nox.",
+  "license": "GPL-3.0",
+  "icon": null,
+  "contact": {
+    "email": "hactazia@gmail.com",
+    "source": "https://github.com/AtelierVR/nox.media",
+    "website": "https://nox.hactazia.fr/",
+    "issues": "https://github.com/AtelierVR/nox.media/issues"
+  },
+  "authors": [
+    {
+      "name": "Hactazia",
+      "email": "hactazia@gmail.com",
+      "website": "https://hactazia.fr/"
+    }
+  ],
+  "relations": [
+    {
+      "id": "nox.cck",
+      "type": "depends",
+      "register": "git+https://github.com/AtelierVR/nox.cck.git"
+    },
+    {
+      "id": "ui",
+      "type": "recommends",
+      "register": "git+https://github.com/AtelierVR/nox.ui.git"
+    }
+  ],
+  "entrypoints": {
+    "main": [
+      "Nox.Media.Runtime.Main"
+    ],
+    "client": [
+      "Nox.Media.Runtime.Client"
+    ]
+  }
+}
