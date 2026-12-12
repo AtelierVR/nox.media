@@ -84,22 +84,150 @@ const MAC: &[&str] = &["macos"];
 const ANY: &[&str] = &["windows", "linux", "macos"];
 
 const TARGETS: &[Target] = &[
-    Target { name: "windows-x64", os: "windows", arch: "x64", triple: "x86_64-pc-windows-msvc", kind: Kind::Dll, tool: Tool::Cargo, hosts: WIN },
-    Target { name: "windows-x86", os: "windows", arch: "x86", triple: "i686-pc-windows-msvc", kind: Kind::Dll, tool: Tool::Cargo, hosts: WIN },
-    Target { name: "windows-arm64", os: "windows", arch: "arm64", triple: "aarch64-pc-windows-msvc", kind: Kind::Dll, tool: Tool::Cargo, hosts: WIN },
-    Target { name: "linux-x64", os: "linux", arch: "x64", triple: "x86_64-unknown-linux-gnu", kind: Kind::So, tool: Tool::Linux, hosts: ANY },
-    Target { name: "linux-arm64", os: "linux", arch: "arm64", triple: "aarch64-unknown-linux-gnu", kind: Kind::So, tool: Tool::Linux, hosts: ANY },
-    Target { name: "android-arm64", os: "android", arch: "arm64", triple: "aarch64-linux-android", kind: Kind::So, tool: Tool::Ndk("arm64-v8a"), hosts: ANY },
-    Target { name: "android-armv7", os: "android", arch: "armv7", triple: "armv7-linux-androideabi", kind: Kind::So, tool: Tool::Ndk("armeabi-v7a"), hosts: ANY },
-    Target { name: "android-x64", os: "android", arch: "x64", triple: "x86_64-linux-android", kind: Kind::So, tool: Tool::Ndk("x86_64"), hosts: ANY },
-    Target { name: "android-x86", os: "android", arch: "x86", triple: "i686-linux-android", kind: Kind::So, tool: Tool::Ndk("x86"), hosts: ANY },
-    Target { name: "macos-arm64", os: "macos", arch: "arm64", triple: "aarch64-apple-darwin", kind: Kind::Dylib, tool: Tool::Cargo, hosts: MAC },
-    Target { name: "macos-x64", os: "macos", arch: "x64", triple: "x86_64-apple-darwin", kind: Kind::Dylib, tool: Tool::Cargo, hosts: MAC },
-    Target { name: "ios-arm64", os: "ios", arch: "arm64", triple: "aarch64-apple-ios", kind: Kind::Static, tool: Tool::Cargo, hosts: MAC },
-    Target { name: "ios-sim-arm64", os: "ios", arch: "sim-arm64", triple: "aarch64-apple-ios-sim", kind: Kind::Static, tool: Tool::Cargo, hosts: MAC },
-    Target { name: "ios-sim-x64", os: "ios", arch: "sim-x64", triple: "x86_64-apple-ios", kind: Kind::Static, tool: Tool::Cargo, hosts: MAC },
-    Target { name: "visionos-arm64", os: "visionos", arch: "arm64", triple: "aarch64-apple-visionos", kind: Kind::Static, tool: Tool::VisionOs, hosts: MAC },
-    Target { name: "visionos-sim-arm64", os: "visionos", arch: "sim-arm64", triple: "aarch64-apple-visionos-sim", kind: Kind::Static, tool: Tool::VisionOs, hosts: MAC },
+    Target {
+        name: "windows-x64",
+        os: "windows",
+        arch: "x64",
+        triple: "x86_64-pc-windows-msvc",
+        kind: Kind::Dll,
+        tool: Tool::Cargo,
+        hosts: WIN,
+    },
+    Target {
+        name: "windows-x86",
+        os: "windows",
+        arch: "x86",
+        triple: "i686-pc-windows-msvc",
+        kind: Kind::Dll,
+        tool: Tool::Cargo,
+        hosts: WIN,
+    },
+    Target {
+        name: "windows-arm64",
+        os: "windows",
+        arch: "arm64",
+        triple: "aarch64-pc-windows-msvc",
+        kind: Kind::Dll,
+        tool: Tool::Cargo,
+        hosts: WIN,
+    },
+    Target {
+        name: "linux-x64",
+        os: "linux",
+        arch: "x64",
+        triple: "x86_64-unknown-linux-gnu",
+        kind: Kind::So,
+        tool: Tool::Linux,
+        hosts: ANY,
+    },
+    Target {
+        name: "linux-arm64",
+        os: "linux",
+        arch: "arm64",
+        triple: "aarch64-unknown-linux-gnu",
+        kind: Kind::So,
+        tool: Tool::Linux,
+        hosts: ANY,
+    },
+    Target {
+        name: "android-arm64",
+        os: "android",
+        arch: "arm64",
+        triple: "aarch64-linux-android",
+        kind: Kind::So,
+        tool: Tool::Ndk("arm64-v8a"),
+        hosts: ANY,
+    },
+    Target {
+        name: "android-armv7",
+        os: "android",
+        arch: "armv7",
+        triple: "armv7-linux-androideabi",
+        kind: Kind::So,
+        tool: Tool::Ndk("armeabi-v7a"),
+        hosts: ANY,
+    },
+    Target {
+        name: "android-x64",
+        os: "android",
+        arch: "x64",
+        triple: "x86_64-linux-android",
+        kind: Kind::So,
+        tool: Tool::Ndk("x86_64"),
+        hosts: ANY,
+    },
+    Target {
+        name: "android-x86",
+        os: "android",
+        arch: "x86",
+        triple: "i686-linux-android",
+        kind: Kind::So,
+        tool: Tool::Ndk("x86"),
+        hosts: ANY,
+    },
+    Target {
+        name: "macos-arm64",
+        os: "macos",
+        arch: "arm64",
+        triple: "aarch64-apple-darwin",
+        kind: Kind::Dylib,
+        tool: Tool::Cargo,
+        hosts: MAC,
+    },
+    Target {
+        name: "macos-x64",
+        os: "macos",
+        arch: "x64",
+        triple: "x86_64-apple-darwin",
+        kind: Kind::Dylib,
+        tool: Tool::Cargo,
+        hosts: MAC,
+    },
+    Target {
+        name: "ios-arm64",
+        os: "ios",
+        arch: "arm64",
+        triple: "aarch64-apple-ios",
+        kind: Kind::Static,
+        tool: Tool::Cargo,
+        hosts: MAC,
+    },
+    Target {
+        name: "ios-sim-arm64",
+        os: "ios",
+        arch: "sim-arm64",
+        triple: "aarch64-apple-ios-sim",
+        kind: Kind::Static,
+        tool: Tool::Cargo,
+        hosts: MAC,
+    },
+    Target {
+        name: "ios-sim-x64",
+        os: "ios",
+        arch: "sim-x64",
+        triple: "x86_64-apple-ios",
+        kind: Kind::Static,
+        tool: Tool::Cargo,
+        hosts: MAC,
+    },
+    Target {
+        name: "visionos-arm64",
+        os: "visionos",
+        arch: "arm64",
+        triple: "aarch64-apple-visionos",
+        kind: Kind::Static,
+        tool: Tool::VisionOs,
+        hosts: MAC,
+    },
+    Target {
+        name: "visionos-sim-arm64",
+        os: "visionos",
+        arch: "sim-arm64",
+        triple: "aarch64-apple-visionos-sim",
+        kind: Kind::Static,
+        tool: Tool::VisionOs,
+        hosts: MAC,
+    },
 ];
 
 struct Ctx {
@@ -160,7 +288,11 @@ fn rustup_target_add(triple: &str) -> Result<(), String> {
 
 fn main() {
     let mut args: Vec<String> = env::args().skip(1).collect();
-    let cmd = if args.is_empty() { "help".to_string() } else { args.remove(0) };
+    let cmd = if args.is_empty() {
+        "help".to_string()
+    } else {
+        args.remove(0)
+    };
     match cmd.as_str() {
         "list" => list(),
         "build" => build_cmd(args),
@@ -190,7 +322,10 @@ exemples :
 }
 
 fn list() {
-    println!("{:<20} {:<18} {:<28} {}", "CIBLE", "SORTIE", "TRIPLE RUST", "COMPILABLE ICI ?");
+    println!(
+        "{:<20} {:<18} {:<28} {}",
+        "CIBLE", "SORTIE", "TRIPLE RUST", "COMPILABLE ICI ?"
+    );
     for t in TARGETS {
         let here = if can_build(t) {
             if matches!(t.tool, Tool::Linux) && host() != "linux" {
@@ -201,9 +336,19 @@ fn list() {
         } else {
             format!("non (requiert {})", t.hosts.join("/"))
         };
-        println!("{:<20} {:<18} {:<28} {}", t.name, format!("{}/{}", t.os, t.arch), t.triple, here);
+        println!(
+            "{:<20} {:<18} {:<28} {}",
+            t.name,
+            format!("{}/{}", t.os, t.arch),
+            t.triple,
+            here
+        );
     }
-    let here = if host() == "macos" { "oui" } else { "non (requiert macos)" };
+    let here = if host() == "macos" {
+        "oui"
+    } else {
+        "non (requiert macos)"
+    };
     println!(
         "{:<20} {:<18} {:<28} {}",
         UNIVERSAL, "macos/universal", "arm64 + x64 (lipo)", here
@@ -239,7 +384,12 @@ fn build_cmd(args: Vec<String>) {
         Some(p) => env::current_dir().unwrap_or_else(|_| root.clone()).join(p),
         None => root.join(DEFAULT_OUT),
     };
-    let ctx = Ctx { root, out, release, rustup };
+    let ctx = Ctx {
+        root,
+        out,
+        release,
+        rustup,
+    };
 
     // Expansion de « host » : les cibles compilables ici, avec macOS en binaire universel.
     let mut jobs: Vec<String> = Vec::new();
@@ -267,7 +417,9 @@ fn build_cmd(args: Vec<String>) {
             build_universal(&ctx)
         } else {
             match find(j) {
-                Some(t) => build_one(t, &ctx).and_then(|src| install(&src, &ctx, t.os, t.arch, t.kind)),
+                Some(t) => {
+                    build_one(t, &ctx).and_then(|src| install(&src, &ctx, t.os, t.arch, t.kind))
+                }
                 None => Err(format!("cible inconnue « {j} » (voir : cargo xtask list)")),
             }
         };
@@ -306,8 +458,14 @@ fn build_one(t: &Target, ctx: &Ctx) -> Result<PathBuf, String> {
                 }
             }
             let mut c = cargo();
-            c.current_dir(&ctx.root)
-                .args(["rustc", "--lib", "--target", t.triple, "--crate-type", t.kind.crate_type()]);
+            c.current_dir(&ctx.root).args([
+                "rustc",
+                "--lib",
+                "--target",
+                t.triple,
+                "--crate-type",
+                t.kind.crate_type(),
+            ]);
             if ctx.release {
                 c.arg("--release");
             }
@@ -321,7 +479,9 @@ fn build_one(t: &Target, ctx: &Ctx) -> Result<PathBuf, String> {
             }
         }
         Tool::Ndk(abi) => {
-            if env::var_os("ANDROID_NDK_HOME").is_none() && env::var_os("ANDROID_NDK_ROOT").is_none() {
+            if env::var_os("ANDROID_NDK_HOME").is_none()
+                && env::var_os("ANDROID_NDK_ROOT").is_none()
+            {
                 eprintln!("astuce : définis ANDROID_NDK_HOME (NDK r27+ recommandé, r28+ aligne sur 16 Ko par défaut)");
             }
             if ctx.rustup {
@@ -330,8 +490,15 @@ fn build_one(t: &Target, ctx: &Ctx) -> Result<PathBuf, String> {
                 }
             }
             let mut c = cargo();
-            c.current_dir(&ctx.root)
-                .args(["ndk", "--target", abi, "--platform", "24", "build", "--lib"]);
+            c.current_dir(&ctx.root).args([
+                "ndk",
+                "--target",
+                abi,
+                "--platform",
+                "24",
+                "build",
+                "--lib",
+            ]);
             if ctx.release {
                 c.arg("--release");
             }
@@ -342,9 +509,19 @@ fn build_one(t: &Target, ctx: &Ctx) -> Result<PathBuf, String> {
             let mut c: Command;
             if stable {
                 c = cargo();
-                c.args(["rustc", "--lib", "--target", t.triple, "--crate-type", "staticlib"]);
+                c.args([
+                    "rustc",
+                    "--lib",
+                    "--target",
+                    t.triple,
+                    "--crate-type",
+                    "staticlib",
+                ]);
             } else {
-                eprintln!("{} indisponible via rustup stable : repli sur nightly + -Zbuild-std", t.triple);
+                eprintln!(
+                    "{} indisponible via rustup stable : repli sur nightly + -Zbuild-std",
+                    t.triple
+                );
                 let mut comp = Command::new("rustup");
                 comp.args(["component", "add", "rust-src", "--toolchain", "nightly"]);
                 if let Err(e) = run(comp) {
@@ -352,8 +529,16 @@ fn build_one(t: &Target, ctx: &Ctx) -> Result<PathBuf, String> {
                 }
                 c = Command::new("rustup");
                 c.args([
-                    "run", "nightly", "cargo", "rustc", "-Zbuild-std=std,panic_abort", "--lib", "--target",
-                    t.triple, "--crate-type", "staticlib",
+                    "run",
+                    "nightly",
+                    "cargo",
+                    "rustc",
+                    "-Zbuild-std=std,panic_abort",
+                    "--lib",
+                    "--target",
+                    t.triple,
+                    "--crate-type",
+                    "staticlib",
                 ]);
             }
             c.current_dir(&ctx.root);
@@ -364,7 +549,10 @@ fn build_one(t: &Target, ctx: &Ctx) -> Result<PathBuf, String> {
         }
     }
 
-    let src = target_dir(&ctx.root).join(t.triple).join(profile).join(t.kind.file());
+    let src = target_dir(&ctx.root)
+        .join(t.triple)
+        .join(profile)
+        .join(t.kind.file());
     if src.exists() {
         Ok(src)
     } else {
@@ -379,8 +567,14 @@ fn cargo_rustc(t: &Target, ctx: &Ctx) -> Result<(), String> {
         }
     }
     let mut c = cargo();
-    c.current_dir(&ctx.root)
-        .args(["rustc", "--lib", "--target", t.triple, "--crate-type", t.kind.crate_type()]);
+    c.current_dir(&ctx.root).args([
+        "rustc",
+        "--lib",
+        "--target",
+        t.triple,
+        "--crate-type",
+        t.kind.crate_type(),
+    ]);
     if ctx.release {
         c.arg("--release");
     }

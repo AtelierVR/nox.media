@@ -1,4 +1,4 @@
-﻿{
+{
     "name": "Nox.Media.Runtime",
     "rootNamespace": "",
     "references": [
@@ -6,8 +6,7 @@
         "Nox.UI",
         "Nox.CCK.UI",
         "Unity.TextMeshPro",
-        "UniTask"
-    ],
+        "UniTask"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
